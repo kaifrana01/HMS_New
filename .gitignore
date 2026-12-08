@@ -1,0 +1,92 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+venv/
+env/
+.venv/
+.env_backup/
+ENV/
+env.bak/
+venv.bak/
+
+# ─── Django ───────────────────────────────────────────────────────────────────
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+*.db
+
+# Media files uploaded by users (back these up separately)
+media/
+staticfiles/
+staticfiles_collected/
+
+# Static files — committed to repo so Vercel can serve them via WhiteNoise.
+# Run `python manage.py collectstatic --noinput` locally and commit the output.
+# staticfiles_collected/
+
+# ─── Secrets & Environment ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.*.local
+*.env
+
+# ─── Backup files ─────────────────────────────────────────────────────────────
+backups/
+*.zip
+*.sql
+*.dump
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ─── OS / IDE ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# ─── Node (if frontend tooling is added) ──────────────────────────────────────
+node_modules/
+npm-debug.log
+
+# ─── Vercel ───────────────────────────────────────────────────────────────────
+.vercel/
+.vercel
+
+# Local backups of the Git repository
+.git-backup/
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+tooling_test.txt
+3.5.0

@@ -1,0 +1,56 @@
+{% extends 'base_cyan.html' %}
+{% block title %}Master Data - Interpretation{% endblock %}
+{% block page_title %}Master Data - Interpretation{% endblock %}
+{% block content %}
+<div class="d-flex gap-3 p-3 flex-wrap">
+    <div class="master-sidebar" style="width:150px;min-width:120px">
+        <a href="{% url 'masterdata:doctors' %}">add-doctor</a>
+        <a href="{% url 'masterdata:doctor_list' %}">list-doctor</a>
+    </div>
+    <div class="flex-grow-1 overflow-hidden">
+        <div class="form-card mb-3">
+            <div class="section-title" style="background:#999;color:#fff;margin:-1.5rem -1.5rem 1rem;padding:0.5rem 1rem">Add Interpretation</div>
+            <form method="post" id="addInterpretationForm">{% csrf_token %}
+                <textarea name="interpretation" class="form-control mb-2" rows="8" placeholder="Enter clinical interpretation..."></textarea>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <label>Test :</label>
+                    <select name="test" class="form-select" style="max-width:300px"><option>-- TEST --</option>{% for t in tests %}<option>{{ t }}</option>{% endfor %}</select>
+                    <button class="btn btn-primary" id="addInterpretationBtn">Add</button>
+                </div>
+            </form>
+        </div>
+        <div class="form-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2" style="background:#999;color:#fff;margin:-1.5rem -1.5rem 1rem;padding:0.5rem 1rem">
+                <span>View Interpretation</span>
+                <form method="get" class="d-flex gap-2 flex-wrap"><label class="small mb-0 align-self-center">Search By Name :</label><input name="q" class="form-control form-control-sm" placeholder="Name" style="max-width:150px"><button class="btn btn-primary btn-sm">Search</button></form>
+            </div>
+            <div class="table-responsive">
+            <table class="hms-table green-head">
+                <thead><tr><th>S.No.</th><th>Test Name</th><th>Interpretation</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>{% for row in interpretations %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ row.test_name }}</td>
+                  <td style="max-width:400px;font-size:0.8rem">{{ row.interpretation|truncatewords:40 }}</td>
+                  <td>{{ row.status }}</td>
+                  <td class="text-nowrap">
+                    <a href="{% url 'masterdata:interpretation_edit' row.pk %}" class="btn btn-warning btn-sm py-0 px-2"><i class="bi bi-pencil"></i> Edit</a>
+                    <form method="post" action="{% url 'masterdata:interpretation_delete' row.pk %}" style="display:inline" onsubmit="return confirm('Delete interpretation for {{ row.test_name }}?')">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}</tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* Anti-double-submit handled globally by no_double_submit.js */
+</script>
+{% endblock %}

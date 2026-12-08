@@ -1,0 +1,28 @@
+{% load static %}
+{% csrf_token %}
+<link rel="stylesheet" href="{% static 'css/medical_assistant.css' %}">
+<button id="sv-ai-launch" class="sv-ai-launch" type="button" aria-label="Open ShantiVeer AI Medical Assistant" title="AI Medical Assistant">
+  <i class="bi bi-stars"></i><span class="sv-ai-dot" aria-hidden="true"></span>
+</button>
+<section id="sv-ai-panel" class="sv-ai-panel" aria-label="ShantiVeer AI Medical Assistant" aria-hidden="true">
+  <header class="sv-ai-header">
+    <div class="sv-ai-mark"><i class="bi bi-heart-pulse-fill"></i></div>
+    <div class="sv-ai-heading"><strong>ShantiVeer AI</strong><small>Medical Assistant · Local Ollama</small></div>
+    <button type="button" class="sv-ai-icon-btn" id="sv-ai-minimize" aria-label="Minimize chat"><i class="bi bi-dash-lg"></i></button>
+    <button type="button" class="sv-ai-icon-btn" id="sv-ai-close" aria-label="Close chat"><i class="bi bi-x-lg"></i></button>
+  </header>
+  <div class="sv-ai-patient">
+    <label for="sv-ai-uhid">Patient UHID</label>
+    <div class="sv-ai-patient-row"><input id="sv-ai-uhid" type="text" maxlength="20" autocomplete="off" placeholder="Enter UHID"><button id="sv-ai-select" type="button">Select</button></div>
+    <small id="sv-ai-patient-status">Select a patient to begin. Only authorized staff can access records.</small>
+  </div>
+  <div id="sv-ai-messages" class="sv-ai-messages" aria-live="polite">
+    <div class="sv-ai-message assistant"><strong>ShantiVeer AI Medical Assistant</strong><p>Welcome. I can summarize records and highlight documented results for your clinical review. Select a patient by UHID first.</p><small>Clinical decision support only. Verify all information against the source record.</small></div>
+  </div>
+  <form id="sv-ai-form" class="sv-ai-compose">
+    <textarea id="sv-ai-input" rows="2" maxlength="2000" placeholder="Ask about this patient's recorded history…" aria-label="Message" disabled></textarea>
+    <button id="sv-ai-send" type="submit" aria-label="Send message" disabled><i class="bi bi-send-fill"></i></button>
+  </form>
+  <footer class="sv-ai-disclaimer">AI suggestions are not diagnoses or prescriptions. Final decisions remain with the clinician.</footer>
+</section>
+<script src="{% static 'js/medical_assistant.js' %}" defer></script>
